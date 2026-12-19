@@ -1,0 +1,124 @@
+.color-picker {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+}
+.color-picker[hidden] {
+  display: none;
+}
+.color-picker-sv {
+  position: relative;
+  height: 140px;
+  overflow: hidden;
+  border-radius: 7px;
+  background-color: var(--picker-hue);
+  background-image:
+    linear-gradient(to top, #000, transparent),
+    linear-gradient(to right, #fff, transparent);
+  cursor: crosshair;
+  touch-action: none;
+}
+.color-picker-sv:focus-visible,
+.color-picker-hue:focus-visible,
+.color-picker-hex:focus-visible,
+.color-picker-preset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.color-picker-sv-marker {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #0009;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.color-picker-hue-track {
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #f00,
+    #ff0,
+    #0f0,
+    #0ff,
+    #00f,
+    #f0f,
+    #f00
+  );
+}
+.color-picker-hue {
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.color-picker-hue::-webkit-slider-runnable-track {
+  height: 16px;
+  border-radius: 999px;
+  background: transparent;
+}
+.color-picker-hue::-moz-range-track {
+  height: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+.color-picker-hue::-moz-range-progress {
+  background: transparent;
+}
+.color-picker-hue::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  appearance: none;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 0 1px #0009;
+}
+.color-picker-hue::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 0 1px #0009;
+}
+.color-picker-hex {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  color: var(--fg);
+  background: var(--editor-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: 13px ui-monospace, monospace;
+  text-transform: uppercase;
+}
+.color-picker-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.color-picker-preset {
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border: 1px solid #fff5;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.color-picker-preset.selected {
+  border-color: var(--fg);
+  box-shadow: 0 0 0 1px var(--modal-inner-bg);
+}

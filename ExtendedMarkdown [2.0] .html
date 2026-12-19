@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
+    <title>Markdown Viewer</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <style></style>
+    <script
+      src="https://kit.fontawesome.com/00c8fb76d4.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="top-bar">
+      <div class="tab-bar">
+        <div class="tag-filter-control">
+          <button
+            class="tab-filter"
+            id="btn-tag-filter"
+            type="button"
+            aria-haspopup="true"
+            aria-label="Filter tabs by tag"
+            title="Filter tabs by tag"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.59 13.41 11 3.83A2.8 2.8 0 0 0 9 3H4a1 1 0 0 0-1 1v5c0 .8.32 1.56.88 2.12l9.59 9.59a2 2 0 0 0 2.83 0l4.29-4.29a2.12 2.12 0 0 0 0-3.01ZM7.5 8A1.5 1.5 0 1 1 7.5 5a1.5 1.5 0 0 1 0 3Z" />
+            </svg>
+          </button>
+          <button
+            class="tag-filter-clear"
+            id="btn-tag-filter-clear"
+            type="button"
+            title="Clear tag filter"
+            aria-label="Clear tag filter"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z" />
+            </svg>
+          </button>
+        </div>
+        <div class="tab-scroll">
+          <div class="tab-list" id="tab-list" role="tablist"></div>
+        </div>
+
+        <div class="tab-actions">
+          <button
+            class="tab-add"
+            id="btn-tab-add"
+            title="New tab"
+            aria-label="New tab"
+          >
+            +
+          </button>
+
+          <button
+            class="floating-action floating-action-settings"
+            id="btn-settings"
+            data-action="settings"
+            type="button"
+            title="Settings"
+            aria-label="Open settings"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+              <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+              <path
+                fill="currentColor"
+                d="M259.1 73.5C262.1 58.7 275.2 48 290.4 48L350.2 48C365.4 48 378.5 58.7 381.5 73.5L396 143.5C410.1 149.5 423.3 157.2 435.3 166.3L503.1 143.8C517.5 139 533.3 145 540.9 158.2L570.8 210C578.4 223.2 575.7 239.8 564.3 249.9L511 297.3C511.9 304.7 512.3 312.3 512.3 320C512.3 327.7 511.8 335.3 511 342.7L564.4 390.2C575.8 400.3 578.4 417 570.9 430.1L541 481.9C533.4 495 517.6 501.1 503.2 496.3L435.4 473.8C423.3 482.9 410.1 490.5 396.1 496.6L381.7 566.5C378.6 581.4 365.5 592 350.4 592L290.6 592C275.4 592 262.3 581.3 259.3 566.5L244.9 496.6C230.8 490.6 217.7 482.9 205.6 473.8L137.5 496.3C123.1 501.1 107.3 495.1 99.7 481.9L69.8 430.1C62.2 416.9 64.9 400.3 76.3 390.2L129.7 342.7C128.8 335.3 128.4 327.7 128.4 320C128.4 312.3 128.9 304.7 129.7 297.3L76.3 249.8C64.9 239.7 62.3 223 69.8 209.9L99.7 158.1C107.3 144.9 123.1 138.9 137.5 143.7L205.3 166.2C217.4 157.1 230.6 149.5 244.6 143.4L259.1 73.5zM320.3 400C364.5 399.8 400.2 363.9 400 319.7C399.8 275.5 363.9 239.8 319.7 240C275.5 240.2 239.8 276.1 240 320.3C240.2 364.5 276.1 400.2 320.3 400z"
+              />
+            </svg>
+          </button>
+
+          <button
+            class="floating-action floating-action-edit"
+            id="btn-edit"
+            data-action="edit"
+            type="button"
+            title="Edit the source"
+            aria-label="Edit the source"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+              <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+              <path
+                fill="currentColor"
+                d="M416.9 85.2L372 130.1L509.9 268L554.8 223.1C568.4 209.6 576 191.2 576 172C576 152.8 568.4 134.4 554.8 120.9L519.1 85.2C505.6 71.6 487.2 64 468 64C448.8 64 430.4 71.6 416.9 85.2zM338.1 164L122.9 379.1C112.2 389.8 104.4 403.2 100.3 417.8L64.9 545.6C62.6 553.9 64.9 562.9 71.1 569C77.3 575.1 86.2 577.5 94.5 575.2L222.3 539.7C236.9 535.6 250.2 527.9 261 517.1L476 301.9L338.1 164z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main class="container">
+      <div class="mobile-floating-actions" id="mobile-floating-actions">
+        <button
+          class="floating-action floating-action-settings"
+          id="btn-settings-mobile"
+          data-action="settings"
+          type="button"
+          title="Settings"
+          aria-label="Open settings"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+            <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+            <path
+              fill="currentColor"
+              d="M259.1 73.5C262.1 58.7 275.2 48 290.4 48L350.2 48C365.4 48 378.5 58.7 381.5 73.5L396 143.5C410.1 149.5 423.3 157.2 435.3 166.3L503.1 143.8C517.5 139 533.3 145 540.9 158.2L570.8 210C578.4 223.2 575.7 239.8 564.3 249.9L511 297.3C511.9 304.7 512.3 312.3 512.3 320C512.3 327.7 511.8 335.3 511 342.7L564.4 390.2C575.8 400.3 578.4 417 570.9 430.1L541 481.9C533.4 495 517.6 501.1 503.2 496.3L435.4 473.8C423.3 482.9 410.1 490.5 396.1 496.6L381.7 566.5C378.6 581.4 365.5 592 350.4 592L290.6 592C275.4 592 262.3 581.3 259.3 566.5L244.9 496.6C230.8 490.6 217.7 482.9 205.6 473.8L137.5 496.3C123.1 501.1 107.3 495.1 99.7 481.9L69.8 430.1C62.2 416.9 64.9 400.3 76.3 390.2L129.7 342.7C128.8 335.3 128.4 327.7 128.4 320C128.4 312.3 128.9 304.7 129.7 297.3L76.3 249.8C64.9 239.7 62.3 223 69.8 209.9L99.7 158.1C107.3 144.9 123.1 138.9 137.5 143.7L205.3 166.2C217.4 157.1 230.6 149.5 244.6 143.4L259.1 73.5zM320.3 400C364.5 399.8 400.2 363.9 400 319.7C399.8 275.5 363.9 239.8 319.7 240C275.5 240.2 239.8 276.1 240 320.3C240.2 364.5 276.1 400.2 320.3 400z"
+            />
+          </svg>
+        </button>
+        <button
+          class="floating-action floating-action-edit"
+          id="btn-edit-mobile"
+          data-action="edit"
+          type="button"
+          title="Edit the source"
+          aria-label="Edit the source"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+            <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+            <path
+              fill="currentColor"
+              d="M416.9 85.2L372 130.1L509.9 268L554.8 223.1C568.4 209.6 576 191.2 576 172C576 152.8 568.4 134.4 554.8 120.9L519.1 85.2C505.6 71.6 487.2 64 468 64C448.8 64 430.4 71.6 416.9 85.2zM338.1 164L122.9 379.1C112.2 389.8 104.4 403.2 100.3 417.8L64.9 545.6C62.6 553.9 64.9 562.9 71.1 569C77.3 575.1 86.2 577.5 94.5 575.2L222.3 539.7C236.9 535.6 250.2 527.9 261 517.1L476 301.9L338.1 164z"
+            />
+          </svg>
+        </button>
+      </div>
+      <article id="content"></article>
+    </main>
+
+    <div class="modal edit-modal" id="modal">
+      <div class="modal-inner">
+        <div class="modal-actions editor-actions">
+          <div class="editor-tools">
+            <button
+              id="btn-clip"
+              type="button"
+              title="Paste source from clipboard"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                <path
+                  d="M448 96L439.4 96C428.4 76.9 407.7 64 384 64L256 64C232.3 64 211.6 76.9 200.6 96L192 96C156.7 96 128 124.7 128 160L128 512C128 547.3 156.7 576 192 576L448 576C483.3 576 512 547.3 512 512L512 160C512 124.7 483.3 96 448 96zM264 176C250.7 176 240 165.3 240 152C240 138.7 250.7 128 264 128L376 128C389.3 128 400 138.7 400 152C400 165.3 389.3 176 376 176L264 176z"
+                />
+              </svg>
+              <span class="label">Clipboard</span>
+            </button>
+            <button
+              id="btn-copy-all"
+              type="button"
+              title="Copy all editor source to clipboard"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                <path
+                  d="M288 64C252.7 64 224 92.7 224 128L224 384C224 419.3 252.7 448 288 448L480 448C515.3 448 544 419.3 544 384L544 183.4C544 166 536.9 149.3 524.3 137.2L466.6 81.8C454.7 70.4 438.8 64 422.3 64L288 64zM160 192C124.7 192 96 220.7 96 256L96 512C96 547.3 124.7 576 160 576L352 576C387.3 576 416 547.3 416 512L416 496L352 496L352 512L160 512L160 256L176 256L176 192L160 192z"
+                />
+              </svg>
+              <span class="label">Copy all</span>
+            </button>
+            <button id="btn-file" type="button" title="Open source from a file">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                <path
+                  d="M88 289.6L64.4 360.2L64.4 160C64.4 124.7 93.1 96 128.4 96L267.1 96C280.9 96 294.4 100.5 305.5 108.8L343.9 137.6C349.4 141.8 356.2 144 363.1 144L480.4 144C515.7 144 544.4 172.7 544.4 208L544.4 224L179 224C137.7 224 101 250.4 87.9 289.6zM509.8 512L131 512C98.2 512 75.1 479.9 85.5 448.8L133.5 304.8C140 285.2 158.4 272 179 272L557.8 272C590.6 272 613.7 304.1 603.3 335.2L555.3 479.2C548.8 498.8 530.4 512 509.8 512z"
+                />
+              </svg>
+              <span class="label">Open</span>
+            </button>
+            <button
+              id="btn-editor-clear"
+              type="button"
+              title="Clear the editor"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                <path
+                  d="M232.7 69.9C237.1 56.8 249.3 48 263.1 48L377 48C390.8 48 403 56.8 407.4 69.9L416 96L512 96C529.7 96 544 110.3 544 128C544 145.7 529.7 160 512 160L128 160C110.3 160 96 145.7 96 128C96 110.3 110.3 96 128 96L224 96L232.7 69.9zM128 208L512 208L512 512C512 547.3 483.3 576 448 576L192 576C156.7 576 128 547.3 128 512L128 208zM216 272C202.7 272 192 282.7 192 296L192 488C192 501.3 202.7 512 216 512C229.3 512 240 501.3 240 488L240 296C240 282.7 229.3 272 216 272zM320 272C306.7 272 296 282.7 296 296L296 488C296 501.3 306.7 512 320 512C333.3 512 344 501.3 344 488L344 296C344 282.7 333.3 272 320 272zM424 272C410.7 272 400 282.7 400 296L400 488C400 501.3 410.7 512 424 512C437.3 512 448 501.3 448 488L448 296C448 282.7 437.3 272 424 272z"
+                />
+              </svg>
+              <span class="label">Clear all</span>
+            </button>
+          </div>
+        </div>
+        <textarea
+          id="editor"
+          spellcheck="false"
+          autocapitalize="off"
+          autocorrect="off"
+          placeholder="Write markdown here…"
+        ></textarea>
+        <div class="modal-actions">
+          <div class="editor-submit">
+            <button id="btn-cancel" type="button">Cancel</button>
+            <button id="btn-render" class="primary" type="button">
+              Render
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal dialog-modal" id="dialog-modal" aria-hidden="true">
+      <section
+        class="dialog-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialog-title"
+        aria-describedby="dialog-message"
+      >
+        <header class="dialog-header">
+          <h2 id="dialog-title"></h2>
+        </header>
+        <div class="dialog-body">
+          <p id="dialog-message"></p>
+          <label class="dialog-input-wrap" id="dialog-input-wrap" hidden>
+            Tab name
+            <input id="dialog-input" type="text" />
+          </label>
+        </div>
+        <div class="modal-actions dialog-actions" id="dialog-actions"></div>
+      </section>
+    </div>
+
+    <div class="modal image-modal" id="image-modal" aria-hidden="true">
+      <section
+        class="image-viewer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Image preview"
+      >
+        <div class="image-viewer-header">
+          <button
+            class="image-viewer-close"
+            id="image-viewer-close"
+            type="button"
+            aria-label="Close image preview"
+          >
+            ×
+          </button>
+        </div>
+        <div class="image-stage" id="image-stage">
+          <img id="image-viewer-img" alt="" />
+        </div>
+        <div class="image-caption" id="image-caption"></div>
+        <div class="image-zoom-controls">
+          <button id="image-zoom-out" type="button" aria-label="Zoom out">
+            −
+          </button>
+          <span class="image-zoom-level" id="image-zoom-level">Fit</span>
+          <button id="image-zoom-fit" type="button" aria-label="Fit image">
+            Fit
+          </button>
+          <button id="image-zoom-in" type="button" aria-label="Zoom in">
+            +
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal settings-modal" id="settings-modal">
+      <div class="settings-panel">
+        <div class="settings-header">
+          <h2>Settings</h2>
+          <button
+            class="settings-close"
+            id="btn-settings-close"
+            aria-label="Close settings"
+          >
+            ×
+          </button>
+        </div>
+        <div class="settings-body">
+          <nav class="settings-tabs">
+            <button class="settings-tab active" data-tab="appearance">
+              Appearance
+            </button>
+            <button class="settings-tab" data-tab="files">Files</button>
+            <button class="settings-tab" data-tab="current-file">Current File</button>
+            <button class="settings-tab" data-tab="tags">Tags</button>
+            <button class="settings-tab" data-tab="content">Content</button>
+            <button class="settings-tab" data-tab="colors">Colors</button>
+            <button class="settings-tab" data-tab="data">Data</button>
+          </nav>
+          <div class="settings-content">
+            <section class="settings-pane active" data-pane="appearance">
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Theme</div>
+                  <div class="setting-desc">Choose the editor color theme</div>
+                </div>
+                <div class="setting-control setting-toggle">
+                  <select id="s-theme" class="setting-select">
+                    <option value="dark">Dark</option>
+
+                    <option value="light">Light</option>
+                    <option value="midnight">Midnight</option>
+                  </select>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Font size</div>
+                  <div class="setting-desc">Body text size in pixels</div>
+                </div>
+                <div class="setting-control">
+                  <div class="setting-range">
+                    <input
+                      type="range"
+                      id="s-fontSize"
+                      min="12"
+                      max="22"
+                      step="1"
+                    />
+                    <span class="value" id="s-fontSize-val">16px</span>
+                  </div>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Line height</div>
+                  <div class="setting-desc">Vertical spacing between lines</div>
+                </div>
+                <div class="setting-control">
+                  <div class="setting-range">
+                    <input
+                      type="range"
+                      id="s-lineHeight"
+                      min="1.4"
+                      max="2.2"
+                      step="0.05"
+                    />
+                    <span class="value" id="s-lineHeight-val">1.72</span>
+                  </div>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Content width (PC)</div>
+                  <div class="setting-desc">
+                    Maximum width of the reading column
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <div class="setting-range">
+                    <input
+                      type="range"
+                      id="s-contentWidth"
+                      min="500"
+                      max="1200"
+                      step="10"
+                    />
+                    <span class="value" id="s-contentWidth-val">760px</span>
+                  </div>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Font family</div>
+                  <div class="setting-desc">Typeface used for body text</div>
+                </div>
+                <div class="setting-control setting-toggle">
+                  <select id="s-fontFamily" class="setting-select">
+                    <option value="sans">Sans-serif</option>
+                    <option value="serif">Serif</option>
+                    <option value="mono">Monospace</option>
+                  </select>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Edit Button Alignment (Mobile)</div>
+                  <div class="setting-desc">
+                    Mobile only: align the edit button to the left or right
+                  </div>
+                </div>
+                <div class="setting-control setting-toggle">
+                  <select id="s-mobilePenSide" class="setting-select">
+                    <option value="left">Left</option>
+                    <option value="right">Right</option>
+                  </select>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Settings position (Mobile)</div>
+                  <div class="setting-desc">
+                    Mobile only: place Settings opposite, next to, or above the
+                    pen
+                  </div>
+                </div>
+                <div class="setting-control setting-toggle">
+                  <select id="s-mobileSettingsPosition" class="setting-select">
+                    <option value="opposite">Opposite</option>
+                    <option value="next-to">Next to</option>
+                    <option value="above">Above</option>
+                  </select>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Reset settings</div>
+                  <div class="setting-desc">
+                    Restore all settings to defaults
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <button
+                    class="settings-reset-btn danger"
+                    id="btn-settings-reset"
+                  >
+                    Reset
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="settings-pane" data-pane="files">
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Confirm tab deletion</div>
+                  <div class="setting-desc">Ask before closing a tab</div>
+                </div>
+                <div class="setting-control">
+                  <label class="switch"
+                    ><input type="checkbox" id="s-confirmTabDelete" /><span
+                      class="switch-slider"
+                    ></span
+                  ></label>
+                </div>
+              </div>
+              <h3 class="settings-section-title">Files</h3>
+              <div class="file-list" id="file-list" role="list"></div>
+            </section>
+            <section class="settings-pane" data-pane="current-file">
+              <h3 class="settings-section-title">Current file</h3>
+              <div class="current-file-settings">
+                <label>Name <input id="current-file-name" type="text" /></label>
+                <label>Description <textarea id="current-file-description" rows="2"></textarea></label>
+                <fieldset class="current-file-tags"><legend>Tag</legend><div id="current-file-tag-list"></div></fieldset>
+              </div>
+              <div class="current-file-color-heading">
+                <h3 class="settings-section-title">Custom Colors</h3>
+                <button
+                  type="button"
+                  class="current-file-color-add"
+                  id="btn-current-file-color-add"
+                  title="Add a custom color"
+                  aria-label="Add a custom color"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2Z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="color-list" id="current-file-color-list"></div>
+            </section>
+            <section class="settings-pane" data-pane="tags">
+              <h3 class="settings-section-title">Tags</h3>
+              <div id="tag-settings-list" class="tag-settings-list"></div>
+              <button type="button" class="settings-reset-btn" id="btn-tag-add">Add tag</button>
+            </section>
+
+            <section class="settings-pane" data-pane="content">
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Math formulas</div>
+                  <div class="setting-desc">Render LaTeX with KaTeX</div>
+                </div>
+                <div class="setting-control">
+                  <label class="switch"
+                    ><input type="checkbox" id="s-enableMath" /><span
+                      class="switch-slider"
+                    ></span
+                  ></label>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Tables</div>
+                  <div class="setting-desc">Render GFM-style tables</div>
+                </div>
+                <div class="setting-control">
+                  <label class="switch"
+                    ><input type="checkbox" id="s-enableTables" /><span
+                      class="switch-slider"
+                    ></span
+                  ></label>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Images</div>
+                  <div class="setting-desc">Load and display image URLs</div>
+                </div>
+                <div class="setting-control">
+                  <label class="switch"
+                    ><input type="checkbox" id="s-enableImages" /><span
+                      class="switch-slider"
+                    ></span
+                  ></label>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Spoilers</div>
+                  <div class="setting-desc">
+                    Click-to-reveal <code>||hidden||</code> text
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <label class="switch"
+                    ><input type="checkbox" id="s-enableSpoilers" /><span
+                      class="switch-slider"
+                    ></span
+                  ></label>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Text highlights</div>
+                  <div class="setting-desc">
+                    <code>==highlighted==</code> text
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <label class="switch"
+                    ><input type="checkbox" id="s-enableHighlights" /><span
+                      class="switch-slider"
+                    ></span
+                  ></label>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Colored text</div>
+                  <div class="setting-desc">
+                    <code>$color</code> spans and <code>@define</code>
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <label class="switch"
+                    ><input type="checkbox" id="s-enableColors" /><span
+                      class="switch-slider"
+                    ></span
+                  ></label>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Interactive checkboxes</div>
+                  <div class="setting-desc">
+                    Let task-list checkboxes edit the source
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <label class="switch"
+                    ><input type="checkbox" id="s-enableTaskInteractive" /><span
+                      class="switch-slider"
+                    ></span
+                  ></label>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Color palette footer</div>
+                  <div class="setting-desc">
+                    Show defined colors at the top or bottom of the document
+                  </div>
+                </div>
+                <div class="setting-control setting-toggle">
+                  <select id="s-colorPalettePosition" class="setting-select">
+                    <option value="off">Off</option>
+                    <option value="top">Top</option>
+                    <option value="bottom">Bottom</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <section class="settings-pane" data-pane="colors">
+              <div class="setting-name">This file's custom colors</div>
+              <div class="color-list" id="custom-color-list"></div>
+              <div class="setting-name">Built-in colors</div>
+              <div class="color-list" id="builtin-color-list"></div>
+            </section>
+
+            <section class="settings-pane" data-pane="data">
+              <div
+                class="setting-desc"
+                id="data-status"
+                role="status"
+                aria-live="polite"
+              ></div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Save application data</div>
+                  <div class="setting-desc">
+                    Write the current tabs and settings to this browser's
+                    storage. Changes are also saved automatically.
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <button class="settings-reset-btn" id="btn-data-save">
+                    Save now
+                  </button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <div class="setting-name">Delete application data</div>
+                  <div class="setting-desc">
+                    Remove saved tabs and settings from this browser.
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <button
+                    class="settings-reset-btn danger"
+                    id="btn-data-delete"
+                  >
+                    Delete data
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <input
+      type="file"
+      id="file-input"
+      accept="text/*,.md,.markdown,.txt"
+      hidden
+    />
+
+    <div class="status" id="status"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/markdown.js"></script>
+    <script src="js/sample.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/app-core.js"></script>
+    <script src="js/content-ui.js"></script>
+    <script src="js/color-picker.js"></script>
+    <script src="js/settings-ui.js"></script>
+    <script src="js/tabs-ui.js"></script>
+    <script src="js/actions-editor.js"></script>
+    <script src="js/boot.js"></script>
+  </body>
+</html>

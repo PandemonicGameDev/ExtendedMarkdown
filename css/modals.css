@@ -1,0 +1,202 @@
+/* ---------- Modals ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  padding: 16px;
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition: background 0.18s ease;
+}
+.modal.open {
+  display: flex;
+}
+.modal-inner {
+  margin: auto;
+  width: 100%;
+  max-width: 780px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--modal-inner-bg);
+  border: 1px solid var(--modal-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+#editor {
+  flex: 1;
+  width: 100%;
+  background: var(--editor-bg);
+  color: var(--editor-fg);
+  border: 0;
+  outline: 0;
+  resize: none;
+  padding: 16px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.62;
+  tab-size: 2;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px;
+  min-height: 65px;
+  flex-shrink: 0;
+  background: var(--modal-inner-bg);
+  border-top: 1px solid var(--border);
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+.modal-actions button {
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--button-border);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.edit-modal .modal-inner {
+  height: 80%;
+}
+.editor-tools {
+  width: 100%;
+}
+.editor-actions button {
+  flex-grow: 1;
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+  align-content: center;
+}
+.editor-actions button svg {
+  width: 1.2rem;
+  fill: var(--fg-dim);
+}
+@media (max-width: 477px) {
+  .editor-actions button span {
+    display: none;
+  }
+}
+.modal-actions button.primary {
+  background: #3a6ea5;
+  border-color: #4a7eb5;
+  color: #fff;
+  font-weight: 600;
+}
+.modal-actions button:hover {
+  filter: brightness(1.15);
+}
+.editor-actions {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.editor-tools,
+.editor-submit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.editor-tools button {
+  padding: 9px 12px;
+}
+.dialog-action-left {
+  margin-right: auto;
+}
+
+.dialog-modal {
+  z-index: 120;
+}
+.dialog-panel {
+  margin: auto;
+  width: 100%;
+  max-width: 420px;
+  background: var(--modal-inner-bg);
+  border: 1px solid var(--modal-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+.dialog-header {
+  padding: 16px 20px 0;
+}
+.dialog-header h2 {
+  margin: 0;
+  color: var(--heading-fg);
+  font-size: 17px;
+  font-weight: 600;
+}
+.dialog-body {
+  padding: 10px 20px 18px;
+}
+.dialog-body p {
+  margin: 0;
+  color: var(--fg);
+  line-height: 1.5;
+}
+.dialog-input-wrap {
+  display: block;
+  margin-top: 14px;
+  color: var(--fg-dim);
+  font-size: 13px;
+}
+.dialog-input-wrap[hidden] {
+  display: none;
+}
+.dialog-input-wrap input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--button-border);
+  border-radius: 7px;
+  outline: none;
+  background: var(--editor-bg);
+  color: var(--editor-fg);
+  font: inherit;
+  font-size: 16px;
+}
+.dialog-input-wrap input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.dialog-actions {
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 450px) {
+  .dialog-actions button {
+    min-height: 44px;
+    min-width: 88px;
+  }
+  .editor-actions {
+    gap: 8px;
+    padding: 8px;
+  }
+  .editor-tools,
+  .editor-submit {
+    gap: 4px;
+  }
+  .editor-tools button,
+  .editor-submit button {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,417 @@
+/* ---------- Sticky top area ---------- */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--toolbar-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding-top: env(safe-area-inset-top, 0px);
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+/* ---------- Tab bar ---------- */
+.tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tab-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: max-content;
+  justify-content: center;
+  padding-right: 10px;
+}
+
+.tab-scroll {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  position: relative;
+}
+
+.tab-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-list {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 9px;
+  width: max-content;
+  min-width: 100%;
+  position: relative;
+}
+
+.tab-actions::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  z-index: 0;
+  pointer-events: none;
+  transform: translateY(-0.5px);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 2rem;
+  box-sizing: border-box;
+  padding: 0 12px;
+  margin: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--fg-dim);
+  position: relative;
+  cursor: grab;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  max-width: 200px;
+  flex-shrink: 0;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  /* transform: translateY(1px); */
+}
+
+.tab:not(.active) + .tab:not(.active)::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 25%;
+  height: 50%;
+  border-left: 1px solid var(--border);
+  opacity: 0.8;
+}
+
+.tab:hover:not(.active) {
+  background: var(--button-bg);
+  color: var(--fg);
+}
+.tab.tagged:hover:not(.active) {
+  background-color: var(--button-bg);
+  background-image: linear-gradient(
+    0deg,
+    var(--bg) 5%,
+    color-mix(in srgb, var(--tab-tag-color) 50%, var(--bg))
+  );
+  box-shadow: inset 0 0 0 999px
+    color-mix(in srgb, var(--tab-tag-color) 20%, transparent);
+}
+.tab:active {
+  cursor: grabbing;
+}
+.tab {
+  touch-action: none;
+}
+
+.tab.active {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  background: var(--bg);
+  color: var(--fg);
+  border: 2px solid transparent;
+  border-color: var(--border);
+  border-bottom-color: var(--bg);
+  border-radius: 9px 9px 0 0;
+  height: 39px;
+  padding: 0 12px;
+}
+.tab.tagged.active {
+  background-image: linear-gradient(
+    0deg,
+    var(--bg) 5%,
+    color-mix(in srgb, var(--tab-tag-color) 80%, var(--bg))
+  );
+}
+.tab.tagged {
+  background: linear-gradient(
+      0deg,
+      var(--bg) 5%,
+      color-mix(in srgb, var(--tab-tag-color) 50%, var(--bg))
+    )
+    no-repeat;
+  box-shadow: inset 0 0 0 999px transparent;
+}
+
+.tab:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.tab-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+  min-width: 0;
+}
+.file-reorder-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--fg-dim);
+  border: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+/* file reorder */
+.file-reorder-handle:active {
+  cursor: grabbing;
+}
+.file-reorder-handle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.tab.reorder-drop-before::after,
+.tab.reorder-drop-after::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.tab.reorder-drop-before::after {
+  left: -4px;
+}
+.tab.reorder-drop-after::after {
+  right: -4px;
+}
+
+.tab-add {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--fg-dim);
+  font-size: 20px;
+  line-height: 1;
+  padding: 5px;
+  border-radius: 7px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.tag-filter-control {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 0 7px 8px;
+}
+.tab-filter {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 3px;
+  color: var(--fg-dim);
+  background: var(--button-bg);
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  transition:
+    background-color 0.35s,
+    color 0.35s,
+    border-color 0.35s,
+    transform 0.35s;
+}
+.tab-filter[aria-pressed="true"] {
+  background: linear-gradient(
+    180deg,
+    var(--tag-filter-color) 0%,
+    var(--button-bg) 75%
+  );
+}
+.tab-filter svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+.tab-filter:hover {
+  color: var(--fg);
+}
+.tab-filter:active {
+  transform: scale(0.96);
+}
+.tab-filter:focus-visible,
+.tag-filter-clear:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.tag-filter-clear {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  color: var(--fg-dim);
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.tag-filter-clear[hidden] {
+  display: none;
+}
+.tag-filter-clear:hover {
+  color: var(--fg);
+  background: var(--button-bg);
+}
+.tag-filter-clear svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.tab-add:hover {
+  background: var(--button-bg);
+  color: var(--fg);
+}
+
+.tab-context-menu {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  min-width: 168px;
+  padding: 4px;
+  background: var(--modal-inner-bg);
+  border: 1px solid var(--modal-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px #0006;
+}
+.tag-filter-menu {
+  gap: 2px;
+  padding: 5px;
+  background: var(--bg);
+  border-color: var(--border);
+  border-radius: 10px;
+}
+.tab-context-menu button {
+  padding: 8px 10px;
+  color: var(--fg);
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.tag-filter-menu .tag-filter-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  color: var(--fg-dim);
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.tag-filter-menu .tag-filter-option::before {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--tag-color);
+  content: "";
+}
+.tag-filter-menu .tag-filter-option[aria-pressed="true"] {
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--tag-color) 36%, var(--border));
+}
+.tag-filter-menu .tag-filter-option:hover:not(:disabled) {
+  background: var(--bg-soft);
+  color: var(--fg);
+}
+.tab-context-menu button:hover:not(:disabled) {
+  background: var(--button-bg);
+}
+.tab-context-menu button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.tab-context-menu button.danger {
+  color: var(--danger);
+}
+.tab-context-menu button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (max-width: 650px) {
+  .tab-bar {
+    height: 56px;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .tag-filter-control {
+    height: 44px;
+    padding: 0 0 0 6px;
+    align-self: center;
+  }
+  .tab-filter {
+    width: 44px;
+    height: 44px;
+  }
+  .tab-scroll,
+  .tab-list {
+    height: 100%;
+  }
+  .tab-actions {
+    height: 44px;
+  }
+  .tab {
+    height: 44px;
+    min-height: 44px;
+    max-width: 200px;
+    padding: 0 12px;
+  }
+  .tab.active {
+    height: 50px;
+    padding: 0px 12px;
+  }
+  .tab-add {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 8px;
+    font-size: 26px;
+  }
+}

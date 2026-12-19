@@ -1,0 +1,112 @@
+.image-modal {
+  z-index: 130;
+  padding: 8px;
+  padding-top: calc(8px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--modal-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overscroll-behavior: contain;
+}
+.image-viewer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-width: 1400px;
+  min-height: 0;
+  margin: auto;
+}
+.image-viewer-header {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding: 4px;
+}
+.image-viewer-close,
+.image-zoom-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--button-border);
+  border-radius: 9px;
+  background: var(--modal-inner-bg);
+  color: var(--button-fg);
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.image-viewer-close {
+  font-size: 26px;
+}
+.image-viewer-close:hover,
+.image-zoom-controls button:hover {
+  background: var(--button-hover-bg);
+}
+.image-viewer-close:focus-visible,
+.image-zoom-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.image-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: contain;
+  cursor: grab;
+}
+.image-stage.dragging {
+  cursor: grabbing;
+}
+.image-stage img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.image-caption {
+  flex-shrink: 0;
+  padding: 4px 12px 8px;
+  color: var(--fg);
+  font-size: 13px;
+  text-align: center;
+}
+.image-caption:empty {
+  display: none;
+}
+.image-zoom-controls {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 4px;
+}
+.image-zoom-controls button {
+  min-width: 48px;
+}
+.image-zoom-controls #image-zoom-fit {
+  min-width: 76px;
+  font-size: 14px;
+}
+.image-zoom-level {
+  min-width: 48px;
+  color: var(--fg);
+  font-size: 13px;
+  text-align: center;
+}

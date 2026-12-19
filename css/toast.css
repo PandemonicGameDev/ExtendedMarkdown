@@ -1,0 +1,30 @@
+/* ---------- Status toast ---------- */
+.status {
+  position: fixed;
+  left: 50%;
+  bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+  z-index: 200;
+  padding: 10px 20px;
+  background: var(--status-bg);
+  color: var(--status-fg);
+  border: 1px solid var(--status-border);
+  border-radius: 999px;
+  font-size: 14px;
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+.status.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

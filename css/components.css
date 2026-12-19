@@ -1,0 +1,207 @@
+/* Toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: var(--button-bg);
+  border: 1px solid var(--button-border);
+  border-radius: 22px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.switch-slider::before {
+  content: "";
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  top: 2px;
+  background: var(--fg);
+  border-radius: 50%;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.switch input:checked + .switch-slider {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.switch input:checked + .switch-slider::before {
+  transform: translateX(18px);
+  background: #fff;
+}
+.switch input:focus-visible + .switch-slider {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Range */
+.setting-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding-inline: 8px;
+}
+.setting-range input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 140px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--button-bg);
+  border: 1px solid var(--button-border);
+  outline: none;
+  cursor: pointer;
+  flex-grow: 1;
+}
+.setting-range input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--fg);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.setting-range input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+.setting-range input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--fg);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+}
+.setting-range .value {
+  font-size: 12px;
+  color: var(--fg-dim);
+  min-width: 46px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Select */
+.setting-select {
+  background: var(--button-bg);
+  color: var(--fg);
+  border: 1px solid var(--button-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+.setting-select:focus {
+  border-color: var(--accent);
+}
+
+/* X-toggle */
+.setting-toggle {
+  position: relative;
+}
+
+.setting-toggle select {
+  display: none;
+}
+
+.setting-toggle {
+  position: relative;
+}
+
+.setting-toggle select {
+  display: none;
+}
+.setting-control:has(.x-toggle-options),
+.setting-control:has(.setting-range) {
+  min-width: 50%;
+}
+.x-toggle-options {
+  --x-padding: 3px;
+
+  display: flex;
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  padding: var(--x-padding);
+
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.x-toggle-options::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  top: var(--x-padding);
+  bottom: var(--x-padding);
+  left: var(--x-padding);
+
+  width: calc((100% - var(--x-padding) * 2) / var(--x-count));
+
+  background: var(--bg-soft);
+  border-radius: 5px;
+
+  transform: translateX(calc(var(--x-active) * 100%));
+
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.x-toggle-option {
+  flex: 1;
+  min-width: 80px;
+  padding: 7px 12px;
+
+  color: var(--fg-dim);
+  background: transparent;
+  border: none;
+
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition: color 180ms ease;
+}
+
+.x-toggle-option.active {
+  color: var(--accent);
+}
+@media (max-width: 450px) {
+  .setting-row:has(.x-toggle),
+  .setting-row:has(.setting-range) {
+    display: inline-block;
+    width: 100%;
+  }
+  .setting-row .x-toggle,
+  .setting-row .setting-control:has(.setting-range) {
+    margin-top: 0.5rem;
+  }
+  .setting-row .setting-range,
+  .setting-row .x-toggle-options {
+    width: 100%;
+  }
+  .setting-row .setting-range input[type="range"] {
+    flex-grow: 1;
+  }
+}

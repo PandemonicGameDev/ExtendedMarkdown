@@ -1,0 +1,29 @@
+body.reordering,
+body.reordering * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.reorder-ghost,
+.reorder-ghost.active {
+  position: fixed;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0.95;
+  transform: scale(1.05);
+  transition: none;
+  box-shadow: 0 8px 24px #0004;
+  padding: 0px 8px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+.reorder-ghost.active {
+  background: var(--bg-soft);
+  border: none;
+}
+
+.reorder-placeholder {
+  opacity: 0.25;
+  pointer-events: none;
+}
