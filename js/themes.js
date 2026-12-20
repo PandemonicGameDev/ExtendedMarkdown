@@ -142,7 +142,7 @@ const MIDNIGHT = {
   "--highlight-bg": "rgba(80, 160, 255, 0.2)",
   "--highlight-fg": "#a8d5ff",
 
-  "--spoiler-bg": "#d2dbea",
+  "--spoiler-bg": "#414d60",
 };
 
 const THEMES = {

@@ -119,6 +119,7 @@
     color 0.18s ease;
 }
 #content pre {
+  position: relative;
   background: var(--pre-bg);
   border: 1px solid var(--pre-border);
   border-radius: 10px;
@@ -138,7 +139,17 @@
   line-height: 1.55;
   transition: color 0.18s ease;
 }
-
+#content pre:has(code) small {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgb(0 0 0 / 30%);
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 0.75em;
+  border-radius: 0 0 0 10px;
+  padding: 0.25rem 0.5rem;
+}
 #content [class^="cc-"] {
   padding: 0.08em 0.32em;
   border-radius: 5px;
@@ -345,6 +356,13 @@
   border-radius: 4px;
   font-family: ui-monospace, monospace;
   font-size: 0.88em;
+}
+
+.katex .fbox {
+  border: 2px solid var(--border) !important;
+  background-color: var(--bg-soft);
+  z-index: -1;
+  border-radius: 8px;
 }
 
 #content [class^="cc-"]:has(.katex-display),

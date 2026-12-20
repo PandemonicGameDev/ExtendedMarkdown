@@ -17,6 +17,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  height: 46px;
 }
 .tab-actions {
   display: flex;
@@ -25,6 +26,7 @@
   width: max-content;
   justify-content: center;
   padding-right: 10px;
+  height: 100%;
 }
 
 .tab-scroll {
@@ -75,6 +77,7 @@
   margin: 0;
   border-radius: 9px;
   background: transparent;
+  border: 2px solid transparent;
   color: var(--fg-dim);
   position: relative;
   cursor: grab;
@@ -84,7 +87,7 @@
   max-width: 200px;
   flex-shrink: 0;
   transition:
-    background 0.35s ease,
+    background-color 0.35s ease,
     color 0.35s ease,
     box-shadow 0.35s ease,
     border-color 0.35s ease;
@@ -109,11 +112,6 @@
 }
 .tab.tagged:hover:not(.active) {
   background-color: var(--button-bg);
-  background-image: linear-gradient(
-    0deg,
-    var(--bg) 5%,
-    color-mix(in srgb, var(--tab-tag-color) 50%, var(--bg))
-  );
   box-shadow: inset 0 0 0 999px
     color-mix(in srgb, var(--tab-tag-color) 20%, transparent);
 }
@@ -134,23 +132,15 @@
   border-color: var(--border);
   border-bottom-color: var(--bg);
   border-radius: 9px 9px 0 0;
-  height: 39px;
+  height: 2.5rem;
   padding: 0 12px;
 }
+
 .tab.tagged.active {
-  background-image: linear-gradient(
-    0deg,
-    var(--bg) 5%,
-    color-mix(in srgb, var(--tab-tag-color) 80%, var(--bg))
-  );
+  background-color: color-mix(in srgb, var(--tab-tag-color) 50%, var(--bg));
 }
 .tab.tagged {
-  background: linear-gradient(
-      0deg,
-      var(--bg) 5%,
-      color-mix(in srgb, var(--tab-tag-color) 50%, var(--bg))
-    )
-    no-repeat;
+  background-color: color-mix(in srgb, var(--tab-tag-color) 30%, var(--bg));
   box-shadow: inset 0 0 0 999px transparent;
 }
 
@@ -249,12 +239,9 @@
     transform 0.35s;
 }
 .tab-filter[aria-pressed="true"] {
-  background: linear-gradient(
-    180deg,
-    var(--tag-filter-color) 0%,
-    var(--button-bg) 75%
-  );
+  background: color-mix(in srgb, var(--tag-filter-color) 50%, var(--bg));
 }
+
 .tab-filter svg {
   width: 19px;
   height: 19px;
@@ -393,9 +380,6 @@
   .tab-scroll,
   .tab-list {
     height: 100%;
-  }
-  .tab-actions {
-    height: 44px;
   }
   .tab {
     height: 44px;

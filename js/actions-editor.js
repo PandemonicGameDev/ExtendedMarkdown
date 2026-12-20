@@ -80,9 +80,19 @@ document.getElementById("btn-render").addEventListener("click", () => {
   closeEditor();
   setStatus("Rendered");
 });
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) closeEditor();
+
+let outsidePointerDown = false;
+
+modal.addEventListener("pointerdown", (e) => {
+  outsidePointerDown = e.target === modal;
 });
+
+modal.addEventListener("click", (e) => {
+  if (e.target === modal && outsidePointerDown) {
+    closeEditor();
+  }
+});
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && modal.classList.contains("open")) closeEditor();
   if (
@@ -96,4 +106,3 @@ document.addEventListener("keydown", (e) => {
     setStatus("Rendered");
   }
 });
-

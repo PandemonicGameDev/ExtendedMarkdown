@@ -1,9 +1,7 @@
-﻿/* =========================================================
-         Boot
-         ========================================================= */
-(function boot() {
+﻿(function boot() {
   applyVisualSettings();
   wireSettingsUI();
+  adjustActiveTabPadding();
   renderTabBar();
 
   document.querySelectorAll(".setting-toggle select").forEach((select) => {

@@ -18,7 +18,11 @@
     />
     <link rel="stylesheet" href="css/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <style></style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.13.0/styles/atom-one-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.13.0/highlight.min.js"></script>
     <script
       src="https://kit.fontawesome.com/00c8fb76d4.js"
       crossorigin="anonymous"
@@ -37,7 +41,9 @@
             title="Filter tabs by tag"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.59 13.41 11 3.83A2.8 2.8 0 0 0 9 3H4a1 1 0 0 0-1 1v5c0 .8.32 1.56.88 2.12l9.59 9.59a2 2 0 0 0 2.83 0l4.29-4.29a2.12 2.12 0 0 0 0-3.01ZM7.5 8A1.5 1.5 0 1 1 7.5 5a1.5 1.5 0 0 1 0 3Z" />
+              <path
+                d="M20.59 13.41 11 3.83A2.8 2.8 0 0 0 9 3H4a1 1 0 0 0-1 1v5c0 .8.32 1.56.88 2.12l9.59 9.59a2 2 0 0 0 2.83 0l4.29-4.29a2.12 2.12 0 0 0 0-3.01ZM7.5 8A1.5 1.5 0 1 1 7.5 5a1.5 1.5 0 0 1 0 3Z"
+              />
             </svg>
           </button>
           <button
@@ -49,7 +55,9 @@
             hidden
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z" />
+              <path
+                d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"
+              />
             </svg>
           </button>
         </div>
@@ -290,7 +298,9 @@
               Appearance
             </button>
             <button class="settings-tab" data-tab="files">Files</button>
-            <button class="settings-tab" data-tab="current-file">Current File</button>
+            <button class="settings-tab" data-tab="current-file">
+              Current File
+            </button>
             <button class="settings-tab" data-tab="tags">Tags</button>
             <button class="settings-tab" data-tab="content">Content</button>
             <button class="settings-tab" data-tab="colors">Colors</button>
@@ -450,8 +460,14 @@
               <h3 class="settings-section-title">Current file</h3>
               <div class="current-file-settings">
                 <label>Name <input id="current-file-name" type="text" /></label>
-                <label>Description <textarea id="current-file-description" rows="2"></textarea></label>
-                <fieldset class="current-file-tags"><legend>Tag</legend><div id="current-file-tag-list"></div></fieldset>
+                <label
+                  >Description
+                  <textarea id="current-file-description" rows="2"></textarea>
+                </label>
+                <fieldset class="current-file-tags">
+                  <legend>Tag</legend>
+                  <div id="current-file-tag-list"></div>
+                </fieldset>
               </div>
               <div class="current-file-color-heading">
                 <h3 class="settings-section-title">Custom Colors</h3>
@@ -472,7 +488,9 @@
             <section class="settings-pane" data-pane="tags">
               <h3 class="settings-section-title">Tags</h3>
               <div id="tag-settings-list" class="tag-settings-list"></div>
-              <button type="button" class="settings-reset-btn" id="btn-tag-add">Add tag</button>
+              <button type="button" class="settings-reset-btn" id="btn-tag-add">
+                Add tag
+              </button>
             </section>
 
             <section class="settings-pane" data-pane="content">
@@ -659,7 +677,7 @@
     <script src="js/state.js"></script>
     <script src="js/app-core.js"></script>
     <script src="js/content-ui.js"></script>
-    <script src="js/color-picker.js"></script>
+    <script src="js/components/color-picker.js"></script>
     <script src="js/settings-ui.js"></script>
     <script src="js/tabs-ui.js"></script>
     <script src="js/actions-editor.js"></script>

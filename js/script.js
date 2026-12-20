@@ -1,5 +1,4 @@
 ﻿"use strict";
-
 /* =========================================================
          Built-in palette
          ========================================================= */
@@ -45,4 +44,3 @@ function blend(hex1, hex2, t) {
   const [r2, g2, b2] = hexToRgb(hex2);
   return rgbToHex(r1 + (r2 - r1) * t, g1 + (g2 - g1) * t, b1 + (b2 - b1) * t);
 }
-

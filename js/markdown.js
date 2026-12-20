@@ -4,6 +4,39 @@
 let activeColorMap = Object.create(null);
 let activeColorRe = null;
 
+hljs.registerLanguage("emd", (hljs) => {
+  const markdown = hljs.getLanguage("markdown");
+
+  return {
+    ...markdown,
+    name: "EMD",
+    contains: [
+      ...markdown.contains,
+
+      // @define name value
+      {
+        scope: "meta",
+        begin: /^@define\b/,
+        end: /$/,
+        contains: [
+          {
+            scope: "keyword",
+            begin: /@define/,
+          },
+          {
+            scope: "variable",
+            begin: /\b[a-zA-Z_-][\w-]*(?=\s)/,
+          },
+          {
+            scope: "number",
+            begin: /#[0-9a-fA-F]{3,8}\b/,
+          },
+        ],
+      },
+    ],
+  };
+});
+
 (function seedActiveColors() {
   for (const [k, v] of Object.entries(COLORS)) activeColorMap[k] = v;
   rebuildColorRegex();
@@ -586,6 +619,21 @@ function renderMarkdown(md) {
     });
   }
 
+  function renderCode(t) {
+    const result = t.lang
+      ? hljs.highlight(t.text, { language: t.lang })
+      : hljs.highlight(t.text, { language: "text" });
+
+    const lang = t.lang || result.language || "text";
+    const languageText = `<small>${lang.toUpperCase()}</small>`;
+
+    return (
+      `<pre><code class="hljs language-${lang}">` +
+      result.value +
+      `</code>${languageText}</pre>`
+    );
+  }
+
   let html = "";
   if (settings.colorPalettePosition === "top" && defines.length > 0) {
     html += renderPaletteFooter(defines, "top");
@@ -661,8 +709,7 @@ function renderMarkdown(md) {
     }
 
     if (t.type === "code") {
-      const cls = t.lang ? ' class="language-' + escapeHtml(t.lang) + '"' : "";
-      html += "<pre><code" + cls + ">" + escapeHtml(t.text) + "</code></pre>";
+      html += renderCode(t);
       i++;
       continue;
     }
@@ -745,14 +792,12 @@ function renderMarkdown(md) {
       plines.push(tokens[i].segments);
       i++;
     }
-    const body = renderSegments(joinSegments(plines, " "));
+    const body = renderSegments(joinSegments(plines, ""));
     if (body.trim() !== "") html += "<p>" + body + "</p>";
   }
 
   if (settings.colorPalettePosition === "bottom" && defines.length > 0) {
     html += renderPaletteFooter(defines, "bottom");
   }
-
   return html;
 }
-

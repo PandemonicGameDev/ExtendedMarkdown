@@ -462,28 +462,38 @@ function renderFilesPane() {
       "aria-current",
       name === tabsState.active ? "page" : "false",
     );
+    const metadata = tabMetadata(name);
+
+    const container = document.createElement("div");
+    container.className = "file-entry-title";
 
     const nameEl = document.createElement("span");
     nameEl.className = "file-entry-name";
     nameEl.textContent = name;
-    openButton.appendChild(nameEl);
+
+    container.appendChild(nameEl);
+
+    if (metadata.tag) {
+      const badge = document.createElement("span");
+      badge.className = "file-tag-badge";
+      badge.textContent = metadata.tag;
+
+      const tag = settings.tags.find((item) => item.name === metadata.tag);
+      if (tag) badge.style.backgroundColor = tag.color;
+
+      container.appendChild(badge);
+    }
+
+    openButton.appendChild(container);
 
     const descriptionEl = document.createElement("span");
     descriptionEl.className = "file-entry-description";
-    const metadata = tabMetadata(name);
+
     descriptionEl.textContent =
       metadata.description ||
       extractDefines(tabsState.tabs[name]).description ||
       "No description provided.";
     openButton.appendChild(descriptionEl);
-    if (metadata.tag) {
-      const badge = document.createElement("span");
-      badge.className = "file-tag-badge";
-      badge.textContent = metadata.tag;
-      const tag = settings.tags.find((item) => item.name === metadata.tag);
-      if (tag) badge.style.backgroundColor = tag.color;
-      openButton.appendChild(badge);
-    }
     openButton.addEventListener("click", () => {
       switchTab(name);
       closeSettings();
@@ -575,6 +585,18 @@ async function createNamedTab() {
   }
 }
 
+function adjustActiveTabPadding() {
+  const tabs = [...document.querySelectorAll("#tab-list .tab")];
+  const active = tabs.find((tab) => tab.classList.contains("active"));
+  const inactive = tabs.find((tab) => tab !== active);
+  const list = document.getElementById("tab-list");
+
+  if (!active || !inactive) return;
+
+  const difference = list.clientHeight - inactive.offsetHeight;
+  active.style.paddingBottom = `${difference / 2}px`;
+}
+
 function switchTab(name) {
   if (name === tabsState.active) return;
   if (!hasOwn(tabsState.tabs, name)) return;
@@ -585,6 +607,7 @@ function switchTab(name) {
   setSource(tabsState.tabs[name], { scrollTop: true });
   renderTabBar();
   scrollActiveTabIntoView();
+  adjustActiveTabPadding();
 }
 
 function addTab(name, content, tag = "") {

@@ -614,8 +614,16 @@ function wireSettingsUI() {
   document
     .getElementById("btn-settings-close")
     .addEventListener("click", closeSettings);
+  let settingsOutsidePointerDown = false;
+
+  settingsModal.addEventListener("pointerdown", (e) => {
+    settingsOutsidePointerDown = e.target === settingsModal;
+  });
+
   settingsModal.addEventListener("click", (e) => {
-    if (e.target === settingsModal) closeSettings();
+    if (e.target === settingsModal && settingsOutsidePointerDown) {
+      closeSettings();
+    }
   });
 
   document.querySelectorAll(".settings-tab").forEach((tab) => {

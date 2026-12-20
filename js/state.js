@@ -27,10 +27,12 @@ function sanitizeTabsState(parsed) {
   if (parsed.metadata && typeof parsed.metadata === "object") {
     for (const key of Object.keys(parsed.metadata)) {
       const value = parsed.metadata[key];
-      if (value && typeof value === "object") metadata[key] = {
-        description: typeof value.description === "string" ? value.description : "",
-        tag: typeof value.tag === "string" ? value.tag : "",
-      };
+      if (value && typeof value === "object")
+        metadata[key] = {
+          description:
+            typeof value.description === "string" ? value.description : "",
+          tag: typeof value.tag === "string" ? value.tag : "",
+        };
     }
   }
   return { order, active, tabs: cleanTabs, metadata };
@@ -52,7 +54,12 @@ function loadTabsState() {
 
   const tabs = Object.create(null);
   tabs.main = oldContent && oldContent.trim() ? oldContent : SAMPLE;
-  return { order: ["main"], active: "main", tabs, metadata: Object.create(null) };
+  return {
+    order: ["main"],
+    active: "main",
+    tabs,
+    metadata: Object.create(null),
+  };
 }
 
 let tabsState = loadTabsState();
